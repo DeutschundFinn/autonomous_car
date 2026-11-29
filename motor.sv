@@ -30,8 +30,8 @@ module motor(
     );
 
     // TODO: trace the rest of motor.v and control the speed and direction of the two motors
-    // current duty cycle: ~60%
-    localparam duty_cycle = 10'd717;
+    // current duty cycle: ~66%
+    localparam duty_cycle = 10'd666;
     always_comb begin
         case(mode)
             3'b000: begin
