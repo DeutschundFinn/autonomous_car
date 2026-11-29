@@ -49,31 +49,31 @@ module motor(
             3'b010: begin
                 r_IN = 2'b10;
                 l_IN = 2'b10;
-                right_motor = 10'd717;
-                left_motor = 10'd717;
+                right_motor = duty_cycle;
+                left_motor = duty_cycle;
             end
             3'b011: begin
                 r_IN = 2'b01;
                 l_IN = 2'b10;
                 right_motor = duty_cycle;
-                left_motor = duty_cycle;
+                left_motor = duty_cycle >> 1;
             end
             3'b100: begin
                 r_IN = 2'b10;
                 l_IN = 2'b01;
-                right_motor = duty_cycle;
+                right_motor = duty_cycle >> 1;
                 left_motor = duty_cycle;
             end
             3'b101: begin
                 r_IN = 2'b01;
-                l_IN = 2'b10;
+                l_IN = '0;
                 right_motor = duty_cycle;
-                left_motor = duty_cycle >> 2;
+                left_motor = '0;
             end
             3'b110: begin
-                r_IN = 2'b10;
+                r_IN = '0;
                 l_IN = 2'b01;
-                right_motor = duty_cycle >> 2;
+                right_motor = '0;
                 left_motor = duty_cycle;
             end
             default: begin
