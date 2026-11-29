@@ -26,19 +26,34 @@ module tracker_sensor(
         next_error_cnt = error_cnt;
         case (IR_outs)
             //forward
-            5'b11011: next_state = 3'b001;
+            5'b11011: begin
+                next_state = 3'b001;
+                if (tick) next_error_cnt = {error_cnt[6:0], 1'b0};
+            end
             //rotate left
             5'b10011, 
-            5'b10111: next_state = 3'b011;
+            5'b10111: begin
+                next_state = 3'b011;
+                if (tick) next_error_cnt = {error_cnt[6:0], 1'b0};
+            end
             //rotate right
             5'b11001, 
-            5'b11101: next_state = 3'b100; 
+            5'b11101: begin
+                next_state = 3'b100;
+                if (tick) next_error_cnt = {error_cnt[6:0], 1'b0};
+            end
             //turn left
             5'b00111, 
-            5'b01111: next_state = 3'b101;
+            5'b01111: begin
+                next_state = 3'b101;
+                if (tick) next_error_cnt = {error_cnt[6:0], 1'b0};
+            end
             //turn right
             5'b11100, 
-            5'b11110: next_state = 3'b110;
+            5'b11110: begin
+                next_state = 3'b110;
+                if (tick) next_error_cnt = {error_cnt[6:0], 1'b0};
+            end
             default: begin
                 if (tick) next_error_cnt = {error_cnt[6:0], 1'b1};
             end
