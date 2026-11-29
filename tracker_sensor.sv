@@ -55,10 +55,19 @@ module tracker_sensor(
                 next_error_cnt = '0;
             end
             default: begin
-                if (tick) next_error_cnt = {error_cnt[6:0], 1'b1};
+                if (tick)
+                    next_error_cnt = {error_cnt[6:0], 1'b1};
+
+                if (state == 3'b011)
+                    next_state = 3'b101; // rotate left -> turn left
+
+                else if (state == 3'b100)
+                    next_state = 3'b110; // rotate right -> turn right
+
+                if (&next_error_cnt)
+                    next_state = 3'b010;
             end
         endcase
-        if (&error_cnt) next_state = 3'b010;
     end
 endmodule
 
