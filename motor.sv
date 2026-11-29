@@ -34,14 +34,14 @@ module motor(
     logic [9:0] duty_cycle;
     always_comb begin
         case(speed)
-            3'd0: duty_cycle = '0;
-            3'd1: duty_cycle = 10'd512;
-            3'd2: duty_cycle = 10'd563;
-            3'd3: duty_cycle = 10'd614;
+            3'd0: duty_cycle = 10'd1;
+            3'd1: duty_cycle = 10'd614;
+            3'd2: duty_cycle = 10'd635;
+            3'd3: duty_cycle = 10'd655;
             3'd4: duty_cycle = 10'd666;
-            3'd5: duty_cycle = 10'd717;
-            3'd6: duty_cycle = 10'd768;
-            3'd7: duty_cycle = 10'd819;
+            3'd5: duty_cycle = 10'd686;
+            3'd6: duty_cycle = 10'd696;
+            3'd7: duty_cycle = 10'd717;
             default: duty_cycle = 10'd614;
         endcase
     end
@@ -70,12 +70,12 @@ module motor(
                 r_IN = 2'b01;
                 l_IN = 2'b10;
                 right_motor = duty_cycle;
-                left_motor = duty_cycle >> 1;
+                left_motor = duty_cycle;
             end
             3'b100: begin
                 r_IN = 2'b10;
                 l_IN = 2'b01;
-                right_motor = duty_cycle >> 1;
+                right_motor = duty_cycle;
                 left_motor = duty_cycle;
             end
             3'b101: begin
