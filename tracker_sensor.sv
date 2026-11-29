@@ -6,8 +6,10 @@ module tracker_sensor(
 );
     // TODO: Receive IR outputs and make your own policy.
     // Hint: You can use output state to change your action.
+    logic clk_22;
+    clock_divider #(.n(22))clk_div22(.clk(clk), .clk_div(clk_22));
     logic [2:0] next_state;
-    always_ff @ (posedge clk, posedge rst) begin
+    always_ff @ (posedge clk_22, posedge rst) begin
         if(rst) state <= '0;
         else state <= next_state;
     end
@@ -28,8 +30,6 @@ module tracker_sensor(
             //turn right
             5'b11100, 
             5'b11110: next_state = 3'b110;
-            //lost track -> backwards
-            5'b11111: next_state = 3'b010;
             default: next_state = state;
         endcase
     end
