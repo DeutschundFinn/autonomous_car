@@ -21,6 +21,7 @@ module tracker_sensor(
         end
     end
     
+    logic [2:0] prev_state;
     always_comb begin
         next_state = state;
         next_error_cnt = error_cnt;
@@ -28,44 +29,51 @@ module tracker_sensor(
             //forward
             5'b11011: begin
                 next_state = 3'b001;
+                prev_state = next_state;
                 next_error_cnt = '0;
             end
             //turn left
             5'b10011, 
             5'b10111: begin
                 next_state = 3'b101;
+                prev_state = next_state;
                 next_error_cnt = '0;
             end
             //turn right
             5'b11001, 
             5'b11101: begin
                 next_state = 3'b110;
+                prev_state = next_state;
                 next_error_cnt = '0;
             end
             //rotate left
             5'b00111, 
             5'b01111: begin
                 next_state = 3'b011;
+                prev_state = next_state;
                 next_error_cnt = '0;
             end
             //rotate right
             5'b11100, 
             5'b11110: begin
                 next_state = 3'b100;
+                prev_state = next_state;
                 next_error_cnt = '0;
             end
             default: begin
                 if (tick)
                     next_error_cnt = {error_cnt[6:0], 1'b1};
 
-                if (state == 3'b011)
-                    next_state = 3'b101; // rotate left -> turn left
-
-                else if (state == 3'b100)
-                    next_state = 3'b110; // rotate right -> turn right
-
-                if (&next_error_cnt)
-                    next_state = 3'b010;
+                if (&next_error_cnt) begin
+                    case(prev_state)
+                        3'b001: next_state = 3'b010;
+                        3'b011: next_state = 3'b100;
+                        3'b100: next_state = 3'b011;
+                        3'b101: next_state = 3'b110;
+                        3'b110: next_state = 3'b101;
+                        default: next_state = 3'b010;
+                    endcase
+                end
             end
         endcase
     end

@@ -7,6 +7,7 @@ module lab6_advanced(
     input logic IR_out4,    // inner-right
     input logic IR_out5,    // far-right
     input logic echo,
+    input logic [2:0] sw,
     output logic trig,
     output logic IN1,
     output logic IN2,
@@ -29,7 +30,7 @@ module lab6_advanced(
     logic [2:0] state;      // output of track_sensor
     logic [2:0] mode;       // input of motor
     logic [19:0] distance;  // output of sonic_top
-    localparam brake_distance = 10;
+    localparam brake_distance = 20;
     assign mode = (distance < brake_distance) ? 3'b000 : state;
     assign LED[4:0] = {IR_out1, IR_out2, IR_out3, IR_out4, IR_out5};
     assign LED[5] = 0;
@@ -134,6 +135,7 @@ module lab6_advanced(
         .clk(clk),
         .rst(rst_op),
         .mode(mode),
+        .speed(sw), 
         .pwm({left_pwm, right_pwm}),
         .l_IN({IN1, IN2}),
         .r_IN({IN3, IN4})

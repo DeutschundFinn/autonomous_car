@@ -5,6 +5,7 @@ module motor(
     input logic clk,
     input logic rst,
     input logic [2:0] mode, //0: stop 1: forward 2: backward 3: rotate left 4: rotate right 5: turn left 6: turn right 7: not implemented
+    input logic [2:0] speed,
     output logic [1:0] pwm,
     output logic [1:0] r_IN,
     output logic [1:0] l_IN
@@ -30,8 +31,21 @@ module motor(
     );
 
     // TODO: trace the rest of motor.v and control the speed and direction of the two motors
-    // current duty cycle: ~60%
-    localparam duty_cycle = 10'd617;
+    logic [9:0] duty_cycle;
+    always_comb begin
+        case(speed)
+            3'd0: duty_cycle = '0;
+            3'd1: duty_cycle = 10'd512;
+            3'd2: duty_cycle = 10'd563;
+            3'd3: duty_cycle = 10'd614;
+            3'd4: duty_cycle = 10'd666;
+            3'd5: duty_cycle = 10'd717;
+            3'd6: duty_cycle = 10'd768;
+            3'd7: duty_cycle = 10'd819;
+            default: duty_cycle = 10'd614;
+        endcase
+    end
+
     always_comb begin
         case(mode)
             3'b000: begin
