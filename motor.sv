@@ -49,8 +49,8 @@ module motor(
             3'b010: begin
                 r_IN = 2'b10;
                 l_IN = 2'b10;
-                right_motor = duty_cycle;
-                left_motor = duty_cycle;
+                right_motor = 10'd717;
+                left_motor = 10'd717;
             end
             3'b011: begin
                 r_IN = 2'b01;

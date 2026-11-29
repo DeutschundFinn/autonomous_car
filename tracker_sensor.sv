@@ -30,28 +30,28 @@ module tracker_sensor(
                 next_state = 3'b001;
                 next_error_cnt = '0;
             end
-            //rotate left
+            //turn left
             5'b10011, 
             5'b10111: begin
-                next_state = 3'b011;
-                next_error_cnt = '0;
-            end
-            //rotate right
-            5'b11001, 
-            5'b11101: begin
-                next_state = 3'b100;
-                next_error_cnt = '0;
-            end
-            //turn left
-            5'b00111, 
-            5'b01111: begin
                 next_state = 3'b101;
                 next_error_cnt = '0;
             end
             //turn right
+            5'b11001, 
+            5'b11101: begin
+                next_state = 3'b110;
+                next_error_cnt = '0;
+            end
+            //rotate left
+            5'b00111, 
+            5'b01111: begin
+                next_state = 3'b011;
+                next_error_cnt = '0;
+            end
+            //rotate right
             5'b11100, 
             5'b11110: begin
-                next_state = 3'b110;
+                next_state = 3'b100;
                 next_error_cnt = '0;
             end
             default: begin
