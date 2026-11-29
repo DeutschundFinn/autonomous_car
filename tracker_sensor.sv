@@ -59,6 +59,7 @@ module tracker_sensor(
             end
         endcase
         if (&error_cnt) next_state = 3'b010;
+        next_state = 3'b001;
     end
 endmodule
 
