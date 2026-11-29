@@ -6,14 +6,24 @@ module tracker_sensor(
 );
     // TODO: Receive IR outputs and make your own policy.
     // Hint: You can use output state to change your action.
-    
+    logic tick;
+    timer #(8_000_000) tt(.clk(clk), .rst(rst), .enable(1), .tick(tick));
     logic [2:0] next_state;
+    logic [7:0] error_cnt, next_error_cnt;
     always_ff @ (posedge clk, posedge rst) begin
-        if(rst) state <= '0;
-        else state <= next_state;
+        if(rst) begin
+            state <= '0;
+            error_cnt <= 8'd0;
+        end
+        else begin
+            state <= next_state;
+            error_cnt <= next_error_cnt;
+        end
     end
-
+    
     always_comb begin
+        next_state = state;
+        next_error_cnt = error_cnt;
         case (IR_outs)
             //forward
             5'b11011: next_state = 3'b001;
@@ -29,7 +39,36 @@ module tracker_sensor(
             //turn right
             5'b11100, 
             5'b11110: next_state = 3'b110;
-            default: next_state = state;
+            default: begin
+                if (tick) next_error_cnt = {error_cnt[6:0], 1'b1};
+            end
         endcase
+        if (&error_cnt) next_state = 3'b010;
     end
+endmodule
+
+module timer #(
+    parameter integer COUNT = 50_000_000
+)(
+    input logic clk,
+    input logic rst,
+    input logic enable,
+    output logic tick
+);
+
+    logic [31:0] num;
+    logic [31:0] next_num;
+
+    always_ff @(posedge clk or posedge rst) begin
+        if (rst) begin
+            num <= 32'd0;
+        end else begin
+            num <= next_num;
+        end
+    end
+
+    assign next_num = (enable == 1'b0) ? 32'd0 :
+                    (num == COUNT - 1) ? 32'd0 :
+                    num + 1'b1;
+    assign tick = enable && (num == COUNT - 1);
 endmodule
