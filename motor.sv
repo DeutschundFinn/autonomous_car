@@ -30,45 +30,60 @@ module motor(
     );
 
     // TODO: trace the rest of motor.v and control the speed and direction of the two motors
-    // current duty cycle: ~60%
+    // current duty cycle: ~66%
+    localparam duty_cycle = 10'd666;
     always_comb begin
         case(mode)
             3'b000: begin
                 r_IN = '0;
                 l_IN = '0;
+                right_motor = '0;
+                left_motor = '0;
             end
             3'b001: begin
                 r_IN = 2'b01;
                 l_IN = 2'b01;
+                right_motor = duty_cycle;
+                left_motor = duty_cycle;
             end
             3'b010: begin
                 r_IN = 2'b10;
                 l_IN = 2'b10;
+                right_motor = duty_cycle;
+                left_motor = duty_cycle;
             end
             3'b011: begin
                 r_IN = 2'b01;
                 l_IN = 2'b10;
+                right_motor = duty_cycle;
+                left_motor = duty_cycle;
             end
             3'b100: begin
                 r_IN = 2'b10;
                 l_IN = 2'b01;
+                right_motor = duty_cycle;
+                left_motor = duty_cycle;
             end
             3'b101: begin
                 r_IN = 2'b01;
-                l_IN = '0;
+                l_IN = 2'b10;
+                right_motor = duty_cycle;
+                left_motor = duty_cycle >> 2;
             end
             3'b110: begin
-                r_IN = '0;
+                r_IN = 2'b10;
                 l_IN = 2'b01;
+                right_motor = duty_cycle >> 2;
+                left_motor = duty_cycle;
             end
             default: begin
                 r_IN = '0;
                 l_IN = '0;
+                right_motor = '0;
+                left_motor = '0;
             end
         endcase
 
-        left_motor = (|l_IN) ? 10'd717:'0;
-        right_motor = (|r_IN) ? 10'd717:'0;
     end
     
 endmodule
