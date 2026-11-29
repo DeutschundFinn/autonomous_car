@@ -67,8 +67,8 @@ module motor(
             end
         endcase
 
-        left_motor = (|l_IN) ? 10'd900:'0;
-        right_motor = (|r_IN) ? 10'd900:'0;
+        left_motor = (|l_IN) ? 10'd717:'0;
+        right_motor = (|r_IN) ? 10'd717:'0;
     end
     
 endmodule
